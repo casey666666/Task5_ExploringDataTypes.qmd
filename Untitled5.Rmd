@@ -1,0 +1,679 @@
+---
+title: "planet Aurora"
+author: "Zaluska Anastasiia"
+date: "14.10.2025"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+## Question 1 title Atomic Types
+Create the following variables related to your chosen object:
+
+- **4 numeric** values (e.g., population, temperature, size, rating)  
+- **3 integer** values (e.g., number of moons, buildings, inhabitants)  
+- **2 logical** values (e.g., `has_water`, `is_inhabited`)  
+- **3 character** values (e.g., `name`, `region`, `category`)
+My topic Planet Aurora
+
+
+Question description
+
+```{r}
+#Atomic Types code for solving task
+# Numeric values
+temperature <- 23.7        # average temperature (°C)
+radius <- 6740.5           # radius (km)
+gravity <- 9.8             # gravity (m/s²)
+atmospheric_pressure <- 1.2 # pressure (atm)
+
+# Integer values
+moons <- 2L
+volcanoes <- 154L
+cities <- 12L
+
+# Logical values
+has_water <- TRUE
+is_inhabited <- FALSE
+
+# Character values
+planet_name <- "Aurora"
+region <- "Epsilon Eridani"
+category <- "Terrestrial"
+
+
+
+
+```
+
+
+## Question 2 Vectors
+
+Create three different vectors:
+1. **Numeric vector** combining all your numeric and integer variables.  
+   *(Use `c()`.)*
+    **Sequence vector** from any number between 10–50 to 100, Choose step between 2 and 10.  
+   *(Use `seq()` or `:`.)*
+   **Logical vector** of length 10 with random `TRUE`/`FALSE` values using `sample()`.
+
+```{r}
+# Vectors code for solving task
+# 1. Numeric vector combining numeric and integer variables
+numeric_vector <- c(temperature, radius, gravity, atmospheric_pressure, moons, volcanoes, cities)
+
+# 2. Sequence vector from 20 to 100 with step 10
+sequence_vector <- seq(20, 100, by = 10)
+
+# 3. Logical vector of length 10 with random TRUE/FALSE values
+logical_vector <- sample(c(TRUE, FALSE), 10, replace = TRUE)
+
+```
+## Question 3 Matrix
+
+Create a **3×3 matrix** with random numbers between **-50 and 50** 
+(using `sample()` or `runif()`), and name its **rows and columns** according to your theme.
+Then calculate row and column averages using `rowMeans()` and `colMeans()`.
+```{r}
+# Matrix code for solving task
+# 3×3 matrix with random numbers between -50 and 50
+set.seed(42)
+planet_matrix <- matrix(sample(-50:50, 9, replace = TRUE), nrow = 3, ncol = 3)
+
+rownames(planet_matrix) <- c("North", "Equator", "South")
+colnames(planet_matrix) <- c("Minerals", "Temperature", "Humidity")
+
+planet_matrix
+rowMeans(planet_matrix)
+colMeans(planet_matrix)
+```
+
+## Question 4 List
+Create a **list** that combines all your previous objects: 
+atomic variables, vectors, and matrix.
+Add one extra element — a short **description** of your universe as a string.
+```{r}
+# List code for solving task
+planet_list <- list(
+  temperature = temperature,
+  radius = radius,
+  gravity = gravity,
+  pressure = atmospheric_pressure,
+  moons = moons,
+  volcanoes = volcanoes,
+  cities = cities,
+  has_water = has_water,
+  is_inhabited = is_inhabited,
+  planet_name = planet_name,
+  region = region,
+  category = category,
+  numeric_vector = numeric_vector,
+  sequence_vector = sequence_vector,
+  logical_vector = logical_vector,
+  planet_matrix = planet_matrix,
+  description = "Aurora is a volcanically active planet with two moons and potential for future habitation."
+)
+```
+## Question 5 Factor
+Create a **factor variable** representing categories within your universe, e.g.:
+- `"low"`, `"medium"`, `"high"` 
+- `"infant"`, `"child"`, `"adult"`  
+- `"poor"`, `"average"`, `"rich"`
+Make sure you have **at least 5 observations** total.  
+Then use `table()` to show how many objects fall into each category.
+```{r}
+# Factor code for solving task
+# City development levels
+development_level <- factor(
+  c("low", "medium", "high", "medium", "high"),
+  levels = c("low", "medium", "high")
+)
+
+table(development_level)
+```
+## Question 6 Data Frame
+Create a **data frame** related to your object that includes:
+1. **5–8 observations** (rows)  
+2. **At least 3 columns** of different data types 
+(e.g., name, numeric value, logical flag, category)
+Then:
+- Rename the columns using `names()` or `colnames()`. 
+- Display its structure with `str()` and its summary with `summary()`. 
+- Add a new column derived from the others (for example, a ratio or condition).
+## Task 2: Subsetting & Missing Data
+### 2.1. Querying Vectors
+Let's start with the vectors you created in **Task 1**.
+
+2.1.1. From your **Sequence vector** (the one with all your numbers):
+
+- Select and print the 3rd element.
+- Select and print elements 2 through 5.
+- Select and print all values that are greater than 20 (or another number that makes sense for your data).
+
+2.1.2. From your **Logical vector**:
+
+- Select and print only the TRUE values. (Hint: `your_vector[your_vector]`).
+- Use `which()` to get the indices (positions) of all the `TRUE` values.
+```{r}
+# 2.1.1 Sequence vector
+sequence_vector
+
+# Select and print the 3rd element
+sequence_vector[3]
+
+# Select and print elements 2 through 5
+sequence_vector[2:5]
+
+# Select and print all values greater than 50
+sequence_vector[sequence_vector > 50]
+# 2.1.2 Logical vector
+logical_vector
+
+# Select only TRUE values
+logical_vector[logical_vector]
+
+# Indices (positions) of TRUE values
+which(logical_vector)
+```
+### 2.2. Querying Your "Universe" List
+Use your main list from **Task 1**.
+
+- Access and print the **description** string using the `$` operator
+- Access and print your **3x3 matrix** using double brackets `[[ ]]`.
+- Access and print the **second element** from your **vector element** within the list. (This will be a "list-within-a-list" access).
+```{r}
+# Access description using $
+planet_list$description
+
+# Access and print 3x3 matrix using double brackets
+planet_list[[ "planet_matrix" ]]
+
+# Access the second element of the numeric vector inside the list
+planet_list[[ "numeric_vector" ]][2]
+```
+### 2.3. Investigating Your Data Frame
+Use the **data frame** you created in **Task 1**.
+
+- Print the **first 3 rows**. (Use `head()`.)
+- Print the value from the **4th row, 1st column**.
+- Print only the column that contains your logical values (e.g., `is_habitable`) as a vector.
+
+**Logical Subsetting**: Create a new data frame `df_subset` that contains only the rows that meet a specific logical condition.
+```{r}
+# Print first 3 rows
+head(planet_data, 3)
+
+# Print the value from 4th row, 1st column
+planet_data[4, 1]
+
+# Print only the logical column (Is_Coastal)
+planet_data$Is_Coastal
+
+# Logical Subsetting
+# New data frame: only cities with population > 2.5 million
+df_subset <- planet_data[planet_data$Population_Millions > 2.5, ]
+df_subset 
+
+`%in%` **Subsetting**
+# New data frame: select rows where Dev_Level is "high" or "medium"
+df_subset_2 <- planet_data[planet_data$Dev_Level %in% c("high", "medium"), ]
+df_subset_2
+```
+### 2.4. Handling "Corrupted" Data (`NA`)
+Create a copy of your original data frame (e.g., `df_corrupted <- your_df`).
+
+**Introduce 3 `NA`s** into your df_corrupted at specific locations.
+
+- Example: `df_corrupted[2, 3] <- NA`
+
+**Find `NAs`**:
+
+- Use `sum(is.na(df_corrupted)`) to find the **total number** of missing values.
+- Use `colSums(is.na(df_corrupted))` to see how many `NA`s are in **each column**.
+
+**Calculate with `NA`s**:
+
+- Calculate the `mean()` of the numeric column where you added an `NA`.
+
+**Filter `NA`s**:
+
+- Use `na.omit(df_corrupted)` to create a new, "clean" data frame that contains only the complete rows
+```{r}
+# Create a copy
+df_corrupted <- planet_data
+
+# Introduce 3 NAs
+df_corrupted[2, 3] <- NA
+df_corrupted[4, 2] <- NA
+df_corrupted[6, 4] <- NA
+
+df_corrupted
+#Find NAs
+# Total number of missing values
+sum(is.na(df_corrupted))
+
+# Number of NAs per column
+colSums(is.na(df_corrupted))
+#Calculate with NAs
+# Mean of Population_Millions (will return NA unless we remove them)
+mean(df_corrupted$Population_Millions)
+
+# Mean ignoring NAs
+mean(df_corrupted$Population_Millions, na.rm = TRUE)
+#Remove NAs
+# Clean version without missing rows
+df_clean <- na.omit(df_corrupted)
+df_clean
+```
+### 2.5. Bonus Challenge: `which()`
+
+Use `which.max()` or `which.min()` to find the **row number** (index) of the observation with the highest or lowest value in one of your numeric columns.
+
+Use that index to print the row with that observation.
+
+- Example: `highest_pop_index <- which.max(your_df$population)`
+- Example: `your_df[highest_pop_index, ]`
+```{r}
+# Find the index of the city with the highest population
+highest_pop_index <- which.max(planet_data$Population_Millions)
+
+# Print that row
+planet_data[highest_pop_index, ]
+
+# Find the city with the lowest Density_Index
+lowest_density_index <- which.min(planet_data$Density_Index)
+planet_data[lowest_density_index, ]
+```
+## Task 3: Expanding Your Universe
+
+Your "mini-universe" in Tasks 1 & 2 was a simulation. Now, it's time to connect it to the real world.
+
+Your mission is to find a real dataset that expands on your theme, import it into R, and explore it using the dplyr package.
+### 3.1. The Quest: Find Your Data
+
+Find one simple, real-world dataset that fits your theme.
+
+- **Where to look:** Kaggle, TidyTuesday, data.gov, or other public data portals.
+
+- **Format:** Any format you are able to read. For simplicity it is proposed to use **textual (csv, txt)** or **Excel** format.
+
+- **Requirements:**
+
+    - At least 50 rows.
+
+    - At least 4 columns.
+
+    - A mix of numeric and character/factor data.
+
+- **Action:**
+
+    1. Download the data file and place it in your R project directory.
+
+    2. In your task file add a line with the link to the data source (e.g., Data from: https://...).
+```{r}    
+
+## 3.1. Dataset Selection
+
+For this task, a real dataset was chosen from Kaggle:
+
+**Dataset:** Open Exoplanet Catalogue  
+**Source:** https://www.kaggle.com/datasets/mrisdal/open-exoplanet-catalogue
+
+This dataset contains thousands of confirmed exoplanets with information such as mass, radius, temperature, discovery method, and more.
+
+```
+### 3.2. The Import: Load Your Data
+
+1. **Install** `tidyverse`: If you haven't, run `install.packages("tidyverse")` in your console (just once).
+
+2. **Load libraries:** At the top of your script, add `library(dplyr)` and `library(readr)` (`library(readxl)` in case of Excel file format).
+
+3. **Read the data:** Use `read_csv()` (or `read_excel()`) to load your dataset into a new data frame.
+
+```{r} 
+## 3.2. Importing the Dataset
+
+library(dplyr)
+library(readr)
+
+# Load the dataset (make sure 'exoplanets.csv' is in your working directory)
+
+exoplanets <- read_csv("exoplanets.csv")
+
+# First inspection
+
+glimpse(exoplanets)
+head(exoplanets)
+summary(exoplanets)
+```
+### 3.3. The Interrogation: Explore with `dplyr`
+
+This is the core of the task. Your goal is to **ask and answer 5 interesting questions** about your new dataset.
+
+You must write the question in plain English (as a comment), followed by the `dplyr` code that answers it.
+
+You **must** use each of the following `dplyr` "verbs" at least once:
+
+- `select()` - To pick specific columns.
+
+- `filter()` - To subset rows based on a condition.
+
+- `arrange()` - To sort your results (e.g., with desc()).
+
+- `mutate()` - To create a new column.
+
+`group_by()` and `summarise()` - To get summary statistics (like `mean()`, `n()`, `max()`, etc.).
+
+**Your 5 Questions (example):**
+
+Here are examples. **Do not copy these**. Create your own questions based on your data.
+
+**Question 1:** Which 10 exoplanets are closest to Earth?
+```{r} 
+
+exoplanets %>%
+select(name, distance) %>%
+filter(!is.na(distance)) %>%
+arrange(distance) %>%
+head(10)
+```
+**Question 2:**What is the average mass for each discovery method?
+```{r}
+exoplanets %>%
+group_by(discoverymethod) %>%
+summarise(avg_mass = mean(mass, na.rm = TRUE))
+```
+**Question 3:** How many exoplanets were discovered each year?
+```{r}
+exoplanets %>%
+group_by(discoveryyear) %>%
+summarise(count = n()) %>%
+arrange(discoveryyear)
+```
+**Question 4:** Which exoplanets have radius > 5 and orbital period < 10 days?
+```{r}
+exoplanets %>%
+filter(radius > 5, period < 10) %>%
+select(name, radius, period) %>%
+arrange(desc(radius))
+```
+**Question 5:** Create a density index (mass / radius³) and show the 5 densest planets
+```{r}
+exoplanets %>%
+filter(!is.na(mass), !is.na(radius)) %>%
+mutate(density = mass / (radius^3)) %>%
+arrange(desc(density)) %>%
+head(5)
+```
+## Task 4. Building a "Toolkit" for Your Universe (Functions)
+
+In Task 3, you performed a "one-off" analysis of your new dataset. In the real world, you'll want to run that analysis again and again.
+
+The best way to do this is by capturing your code inside **functions**. A function is a reusable "tool" that you build to perform a specific job.
+
+Your mission is to build a "toolkit" of functions that can analyse the dataset you found in Task 3.
+
+**Important:** You must use the **same dataset** and theme you used in Task 3.
+### 4.1. The "Greeting" Function (A Simple Start)
+
+Let's start with the basics. Write a simple function that prints a welcome message for your "universe".
+
+1. **Write the function:** It should take at least one argument (e.g., `your_name` or `universe_name`).
+
+2. **Inside the function:** Use `print()` or `cat()` to display a message.
+
+3. **Call the function:** After you define the function, you must call it to see the result.
+```{r}
+welcome_to_my_universe <- function(Nastya) {
+  cat("----------------------------------------\n")
+  cat(" Exoplanet Analysis Toolkit\n")
+  cat(" Report prepared by:", Nastya, "\n")
+  cat("----------------------------------------\n")
+}
+
+# Call the function
+welcome_to_my_universe("Nastya")
+```
+### 4.2. The "Loading" Function (A Good Practice)
+
+In Task 3, you wrote code to load and inspect your data. Let's turn that into a function. This is a very common and useful practice.
+
+1. **Write the function:** Name it `load_and_inspect`. It should take one argument: `file_path`.
+
+2. **Inside the function:**
+
+  - Load the `readr` and `dplyr` libraries.
+
+  - Use `read_csv(file_path)` to load the data.
+
+  - Print a message (e.g., "Data loaded successfully.").
+
+  - Print the `glimpse()` of the data.
+
+  - Print the `head()` of the data.
+
+  - **Return** the data frame (use the `return()` command).
+
+3. **Call the function:**
+```{r}
+library(readr)
+library(dplyr)
+
+load_and_inspect <- function(file_path) {
+  data <- read_csv(file_path)
+  
+  cat("\n--- Data Loaded Successfully ---\n")
+  glimpse(data)
+  
+  cat("\n--- First 6 Rows ---\n")
+  print(head(data))
+  
+  return(data)
+}
+
+# Call your loading function
+my_data <- load_and_inspect("exoplanets.csv")
+```
+### 4.3. The "Query" Function (The Core of the Task)
+
+This is the most important step. You will turn one of your `dplyr` queries from **Task 3** into a reusable function.
+
+Look back at your Task 3 code. You probably wrote something like this:
+
+  - `my_data |> filter(population > 1000000)`
+
+  - `my_data |> filter(planet_type == "Gas Giant")`
+
+That 1000000 or "Gas Giant" is a "magic number" or "magic string". A function lets you turn it into a parameter.
+
+1. **Choose a query:** Pick one of your `filter()` or `summarise()` queries from Task 3.
+
+2. **Write the function:**
+  
+  - Give it a descriptive name (e.g., `find_pollution_by_disctrict`, `filter_cities_by_population`).
+
+  - It must take at least two arguments: **data** (for the data frame) and a **parameter** for the value you want to change (e.g., `pop_threshold` or `type_name`).
+
+  - The function should perform the `dplyr` query and `return` the result.
+
+**Example:** Let's say in Task 3 you found population density for each city.
+```{r}
+
+exoplanets %>%
+  select(name, distance) %>%
+  filter(!is.na(distance)) %>%
+  arrange(distance) %>%
+  head(10)
+top_n_closest <- function(data, n_value) {
+  result <- data %>%
+    select(name, distance) %>%
+    filter(!is.na(distance)) %>%
+    arrange(distance) %>%
+    head(n_value)
+  
+  return(result)
+}
+
+# Test the function
+top_5 <- top_n_closest(my_data, 5)
+print(top_5)
+```
+### 4.4. The "Reporting" Function
+
+Let's combine everything. Write a single function that calculates several key statistics for a specific **group** or **category** in your data.
+
+1. **Write the function:** Name it `generate_report`. It should take `data` and a `category_name` as arguments (e.g., a specific city, planet type, or region).
+
+2. **Inside the function**:
+
+    - `filter()` your data for only the `category_name` provided.
+
+    - Calculate 3-4 interesting summary statistics (e.g., `mean()`, `max()`, `min()`, `n()`).
+
+    - Use `cat()` to print a nicely formatted "report" to the console.
+```{r}
+ generate_report <- function(data, method_name) {
+  
+  # Filter for this discovery method
+  subset_data <- data %>%
+    filter(discoverymethod == method_name)
+  
+  # Calculate interesting statistics
+  count_planets <- nrow(subset_data)
+  avg_mass <- mean(subset_data$mass, na.rm = TRUE)
+  max_distance <- max(subset_data$distance, na.rm = TRUE)
+  min_distance <- min(subset_data$distance, na.rm = TRUE)
+  
+  # Print formatted report
+  cat("------------- REPORT -------------\n")
+  cat("Discovery Method:", method_name, "\n")
+  cat("Number of Planets Found:", count_planets, "\n")
+  cat("Average Mass:", round(avg_mass, 3), "\n")
+  cat("Maximum Distance:", round(max_distance, 2), "\n")
+  cat("Minimum Distance:", round(min_distance, 2), "\n")
+  cat("----------------------------------\n\n")
+}
+
+# Call your report function for two categories
+generate_report(my_data, "Transit")
+generate_report(my_data, "Radial Velocity")
+
+```
+   ## Task 5. Visualising Your Universe (Base R & ggplot2)
+
+You have found your data (Task 3) and built tools to analyse it (Task 4). Now, you must present your findings to customers.
+
+Your goal is to create four specific visualizations based on the real-world dataset you imported in Task 3.
+```{r}
+library(ggplot2)
+library(dplyr)
+```
+### 5.1. The Quick Sketch (Base R Histogram)
+
+Sometimes you need a quick look at the distribution of your data without loading heavy packages.
+
+  1. Choose one **numeric variable** from your dataset (e.g., `price`, `temperature`, `speed`).
+
+  2. Use the `hist()` function from base R.
+
+  3. Customise the `main` title, `xlab`, and the bar `col` (colour).
+```{r}
+hist(exoplanets$mass,
+     main = "Distribution of Exoplanet Mass",
+     xlab = "Mass (Jupiter Masses)",
+     col = "lightblue",
+     border = "white")
+```
+### 5.2. The Relationship Map (ggplot2 Scatter Plot)
+
+Now, let's look for patterns using the industry-standard package, **ggplot2**.
+
+  1. Choose **two numeric variables** to see if they are correlated.
+
+  2. Create a scatter plot using `geom_point()`.
+  
+  3. Add `geom_smooth()` to add a relationship between variables to the plot.
+
+  4. Add `labs()` to rename your axes and title.
+```{r}
+ggplot(exoplanets, aes(x = mass, y = radius)) +
+  geom_point(alpha = 0.6, size = 2, color = "blue") +
+  geom_smooth(color = "darkgray") +
+  labs(title = "Relationship Between Exoplanet Mass and Radius",
+       x = "Mass (Jupiter Masses)",
+       y = "Radius (Jupiter Radii)") +
+  theme_minimal()
+```
+### 5.3. The Comparison (ggplot2 Boxplot)
+
+3. The Comparison (ggplot2 Boxplot)
+
+Boxplots are excellent for comparing groups. Let's see how different categories in your universe perform.
+
+  1. Choose a **categorical (or logical) variable** for the X-axis (e.g., city, planet_type, species).
+
+  2. Choose a **numeric variable** for the Y-axis (e.g., price, gravity, lifespan).
+
+  3. Create a plot using `geom_boxplot()`.
+
+  4. **Bonus:** Use `fill` to colour the boxes by the same category.
+```{r}
+ggplot(exoplanets, aes(x = discoverymethod, y = mass, fill = discoverymethod)) +
+  geom_boxplot() +
+  labs(title = "Exoplanet Mass by Discovery Method",
+       x = "Discovery Method",
+       y = "Mass (Jupiter Masses)") +
+  theme_light() +
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 45, hjust = 1))
+```
+### 5.4. The "Deep Dive" (Faceting or Custom)
+
+The most powerful feature of `ggplot2` is faceting—creating small multiples of the same plot for different groups.
+
+  1. Create a plot (histogram, bar plot, or scatter plot).
+
+  2. Use `facet_wrap(~ your_category_variable)` to split the plot into a separate panel for each group in your data.
+
+  3. This is incredibly useful for comparing distinct groups (e.g., separate charts for each City or Year).
+```{r}
+ggplot(exoplanets, aes(x = distance)) +
+  geom_histogram(bins = 20, fill = "coral", color = "black") +
+  facet_wrap(~ discoveryyear) +
+  labs(title = "Distribution of Exoplanet Distance Across Discovery Years",
+       x = "Distance from Earth (light-years)",
+       y = "Count of Planets") +
+  theme_minimal()
+```
+### 5.5. Final Step: Exporting (Saving Your Work)
+
+A plot is useless if you can't put it in a report.
+
+  1. Choose your favourite plot from the exercises above.
+
+  2. Run the code to display it in R.
+
+  3. Immediately run the following command to save it to your project folder:
+```{r}
+ggsave("exoplanet_scatter_plot.png", width = 8, height = 6)
+```
